@@ -42,7 +42,7 @@
 
 <!-- clean, single-direction connections -->
 <path class="flow" d="M258 159H310"/>
-<path class="flow" d="M258 168H470V159H570"/>
+<path class="flow" d="M258 168H285V225H535V159H570"/>
 <path class="flow" d="M258 439H440V190H570"/>
 <path class="flow" d="M680 198V290"/>
 <path class="flow" d="M790 329H840"/>
