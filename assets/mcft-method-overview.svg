@@ -1,24 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
 <defs>
-  <linearGradient id="bg" x1="0" x2="1">
-    <stop offset="0" stop-color="#0d1117"/>
-    <stop offset="1" stop-color="#111827"/>
-  </linearGradient>
   <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-    <path d="M0,0 L9,3 L0,6 Z" fill="#67e8f9"/>
+    <path d="M0,0 L9,3 L0,6 Z" fill="#6fa7a1"/>
   </marker>
   <style>
     .box{stroke-width:2;rx:14}
-    .input{fill:#12345b;stroke:#22d3ee}
-    .proc{fill:#312e81;stroke:#818cf8}
-    .out{fill:#075985;stroke:#38bdf8}
-    text{font-family:Arial,sans-serif;fill:#f8fafc}
+    .input{fill:#1e3a3d;stroke:#6fa7a1}
+    .proc{fill:#302b3e;stroke:#9b8fa9}
+    .out{fill:#283d4a;stroke:#b8a06a}
+    text{font-family:Arial,sans-serif;fill:#e6e1d6}
     .label{font-size:18px;font-weight:600}
     .small{font-size:15px}
-    line,path{stroke:#67e8f9;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    line,path{stroke:#6fa7a1;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
   </style>
 </defs>
-<rect width="1200" height="560" fill="url(#bg)"/>
+<rect width="1200" height="560" fill="#101315"/>
 <text x="600" y="42" text-anchor="middle" font-size="28" font-weight="700">MCFT-Net method overview</text>
 
 <rect class="box input" x="40" y="105" width="190" height="72"/>
