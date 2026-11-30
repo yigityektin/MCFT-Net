@@ -1,53 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="650" viewBox="0 0 1280 650">
-<defs>
-  <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto"><path d="M0 0L11 4L0 8Z" fill="#6fa7a1"/></marker>
-  <style>
-    .box{stroke-width:2.5;rx:14}.input{fill:#1e3a3d;stroke:#6fa7a1}.proc{fill:#302b3e;stroke:#9b8fa9}.out{fill:#283d4a;stroke:#b8a06a}
-    text{font-family:Arial,sans-serif;fill:#e6e1d6}.title{font-size:30px;font-weight:700}.stage{font-size:13px;font-weight:700;letter-spacing:2px;fill:#a7a39a}.label{font-size:19px;font-weight:700}.small{font-size:15px;fill:#c4beb2}
-    .flow{stroke:#6fa7a1;stroke-width:3;fill:none;marker-end:url(#arrow);stroke-linecap:round;stroke-linejoin:round}
-  </style>
-</defs>
-<rect width="1280" height="650" rx="18" fill="#101315"/>
-<text class="title" x="640" y="48" text-anchor="middle">MCFT-Net method overview</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="454"
+     viewBox="0 0 1000 454" role="img" aria-labelledby="title description">
+  <title id="title">MCFT-Net method overview</title>
+  <desc id="description">
+    Deterministic MCFT v3 combines low-resolution video, sparse true high-resolution
+    anchors, and a high-resolution base to reconstruct a candidate. The confidence
+    CNN refines the candidate using the low-resolution video, base, and anchor
+    indices. Known anchor frames are preserved.
+  </desc>
 
-<text class="stage" x="48" y="92">INPUTS</text>
-<rect class="box input" x="48" y="120" width="210" height="78"/>
-<text class="label" x="153" y="153" text-anchor="middle">LR frame</text>
-<text class="small" x="153" y="178" text-anchor="middle">low-resolution sequence</text>
-<rect class="box input" x="48" y="400" width="210" height="78"/>
-<text class="label" x="153" y="433" text-anchor="middle">HR anchors</text>
-<text class="small" x="153" y="458" text-anchor="middle">occasional true HR frames</text>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10"
+            refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#a0bcb6"/>
+    </marker>
+    <style>
+      .box { fill: #1b2225; stroke: #465456; stroke-width: 1.5; }
+      .stage { fill: #202c2d; stroke: #779b92; }
+      .candidate { fill: #242c2e; stroke: #607674; }
+      .output { fill: #30291f; stroke: #b8a06a; }
+      .flow { fill: none; stroke: #a0bcb6; stroke-width: 2; marker-end: url(#arrow); }
+      text { font-family: system-ui, Arial, sans-serif; text-anchor: middle; fill: #eee9df; }
+      .label { font-size: 20px; font-weight: 650; }
+      .heading { font-size: 23px; font-weight: 650; }
+      .detail { font-size: 16px; fill: #c1c9c4; }
+    </style>
+  </defs>
 
-<text class="stage" x="310" y="92">DETERMINISTIC CONSTRUCTION</text>
-<rect class="box proc" x="310" y="120" width="210" height="78"/>
-<text class="label" x="415" y="153" text-anchor="middle">Base frame</text>
-<text class="small" x="415" y="178" text-anchor="middle">bicubic / prior</text>
-<rect class="box proc" x="570" y="120" width="220" height="78"/>
-<text class="label" x="680" y="153" text-anchor="middle">Motion compensation</text>
-<text class="small" x="680" y="178" text-anchor="middle">alignment from anchors</text>
-<rect class="box proc" x="570" y="290" width="220" height="78"/>
-<text class="label" x="680" y="323" text-anchor="middle">Frequency transfer</text>
-<text class="small" x="680" y="348" text-anchor="middle">motion-guided detail</text>
-<rect class="box proc" x="840" y="290" width="230" height="78"/>
-<text class="label" x="955" y="323" text-anchor="middle">MCFT v3 candidate</text>
-<text class="small" x="955" y="348" text-anchor="middle">deterministic proposal</text>
+  <rect width="1000" height="454" rx="16" fill="#101315"/>
 
-<text class="stage" x="840" y="430">LEARNED REFINEMENT</text>
-<rect class="box proc" x="840" y="450" width="230" height="78"/>
-<text class="label" x="955" y="483" text-anchor="middle">Confidence CNN</text>
-<text class="small" x="955" y="508" text-anchor="middle">conservative correction</text>
-<rect class="box out" x="1100" y="450" width="140" height="78"/>
-<text class="label" x="1170" y="483" text-anchor="middle">Output</text>
-<text class="small" x="1170" y="508" text-anchor="middle">super-resolved</text>
+  <rect class="box" x="32" y="24" width="292" height="72" rx="8"/>
+  <text class="label" x="178" y="54">LR video</text>
+  <text class="detail" x="178" y="77">Observed low-resolution frames</text>
 
-<!-- clean, single-direction connections -->
-<path class="flow" d="M258 159H310"/>
-<path class="flow" d="M258 168H285V225H535V159H570"/>
-<path class="flow" d="M258 439H440V190H570"/>
-<path class="flow" d="M680 198V290"/>
-<path class="flow" d="M790 329H840"/>
-<path class="flow" d="M955 368V450"/>
-<path class="flow" d="M1070 489H1100"/>
-<!-- base prior enters the learned refinement through a separate lower lane -->
-<path class="flow" d="M520 180H535V570H810V489H840"/>
+  <rect class="box" x="354" y="24" width="292" height="72" rx="8"/>
+  <text class="label" x="500" y="54">Sparse HR anchors</text>
+  <text class="detail" x="500" y="77">True high-resolution frames</text>
+
+  <rect class="box" x="676" y="24" width="292" height="72" rx="8"/>
+  <text class="label" x="822" y="54">HR base</text>
+  <text class="detail" x="822" y="77">Bicubic upsampling or SR prior</text>
+
+  <rect class="box stage" x="32" y="136" width="936" height="82" rx="8"/>
+  <text class="heading" x="500" y="171">Deterministic MCFT v3</text>
+  <text class="detail" x="500" y="195">Motion estimation, anchor warping, frequency transfer, and LR projection</text>
+
+  <rect class="box candidate" x="354" y="258" width="292" height="52" rx="8"/>
+  <text class="label" x="500" y="291">MCFT v3 candidate</text>
+
+  <rect class="box" x="32" y="350" width="274" height="80" rx="8"/>
+  <text class="label" x="169" y="383">Refinement inputs</text>
+  <text class="detail" x="169" y="406">LR video, HR base, anchor indices</text>
+
+  <rect class="box stage" x="354" y="350" width="292" height="80" rx="8"/>
+  <text class="label" x="500" y="383">MCFT-Net confidence CNN</text>
+  <text class="detail" x="500" y="406">Confidence-guided correction</text>
+
+  <rect class="box output" x="694" y="350" width="274" height="80" rx="8"/>
+  <text class="label" x="831" y="383">Super-resolved video</text>
+  <text class="detail" x="831" y="406">Known anchors preserved</text>
+
+  <path class="flow" d="M178 96 V136"/>
+  <path class="flow" d="M500 96 V136"/>
+  <path class="flow" d="M822 96 V136"/>
+  <path class="flow" d="M500 218 V258"/>
+  <path class="flow" d="M500 310 V350"/>
+  <path class="flow" d="M306 390 H354"/>
+  <path class="flow" d="M646 390 H694"/>
 </svg>
