@@ -61,7 +61,7 @@ the result with frames that are already known.
 
 <p align="center">
   <img
-    src="https://huggingface.co/yyektin/MCFT-Net/resolve/main/assets/mcft-method-overview.svg"
+    src="assets/mcft-method-overview.svg"
     alt="MCFT-Net method overview"
     width="100%">
 </p>
